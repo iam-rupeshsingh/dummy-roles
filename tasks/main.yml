@@ -1,0 +1,28 @@
+---
+# tasks file for test-role
+
+- name: Installing Apache
+  apt:
+    name: apache2
+    state: present
+    update_cache: yes
+
+- name: Stop nginx if running
+  service:
+    name: nginx
+    state: stopped
+  ignore_errors: yes
+
+- name: Start and enable apache service
+  service:
+    name: apache2
+    state: started
+    enabled: yes
+
+- name: Copy file with owner and permission
+  copy:
+    src: files/index.html
+    dest: /var/www/html/index.html
+    owner: ubuntu
+    group: ubuntu
+    mode: '0644'
